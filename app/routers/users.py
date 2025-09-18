@@ -1,7 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from datetime import timedelta
-# from app.fake_db import users_db
 from ..database import get_db
 from ..models import User
 from ..schemas import UserCreate, UserResponse, UserLogin, Token

@@ -15,7 +15,7 @@ class UserLogin(BaseModel):
     password: str
 
 class UserResponse(UserBase):
-    id: int
+    username: str  
     created_at: datetime
     
     class Config:
@@ -28,12 +28,10 @@ class Token(BaseModel):
 class TokenData(BaseModel):
     username: Optional[str] = None
 
-class TaskStatusLogResponse(BaseModel):
-    id: int
-    old_status: Optional[TaskStatus]
-    new_status: TaskStatus
+class StatusLogResponse(BaseModel):
+    old_status: Optional[str]
+    new_status: str
     changed_at: datetime
-    changed_by: int
     
     class Config:
         from_attributes = True
@@ -42,34 +40,39 @@ class TaskBase(BaseModel):
     title: str
     description: Optional[str] = None
     due_date: Optional[datetime] = None
-    responsible_by: int
+    responsible_by: str  
 
-class TaskCreate(TaskBase):
-    pass
+class TaskCreate(BaseModel):
+    title: str
+    description: Optional[str] = None
+    due_date: datetime
+    responsible_by: str
 
+class TaskResponse(BaseModel):
+    id: int
+    title: str
+    description: Optional[str]
+    due_date: datetime
+    created_by: str
+    responsible_by: str
+    status: str
+    created_at: datetime
+    status_logs: List[StatusLogResponse]
+    is_overdue: bool = False
+    completion_time: Optional[float] = None  
+    completion_status: Optional[str] = None  
+    class Config:
+        from_attributes = True
+        
 class TaskUpdate(BaseModel):
     title: Optional[str] = None
     description: Optional[str] = None
     due_date: Optional[datetime] = None
-    responsible_by: Optional[int] = None
+    responsible_by: Optional[str] = None  # เปลี่ยนจาก int เป็น str
 
 class TaskStatusUpdate(BaseModel):
     status: TaskStatus
 
-class TaskResponse(TaskBase):
-    id: int
-    status: TaskStatus
-    created_by: int
-    created_at: datetime
-    updated_at: datetime
-    creator: UserResponse
-    assignee: UserResponse
-    status_logs: List[TaskStatusLogResponse]
-    is_overdue: Optional[bool] = None
-    completion_time: Optional[str] = None  # Time taken from in_progress to done
-    
-    class Config:
-        from_attributes = True
 
 class PaginationParams(BaseModel):
     page: int = 1
